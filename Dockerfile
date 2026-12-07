@@ -9,14 +9,14 @@ RUN oras pull --platform linux/arm64 ghcr.io/marmotdata/plugins/postgresql@sha25
 
 # Marmot is built from the upstream release source plus patches/ (the Dagu, dlt and Lambda providers) and marmot-ui/
 # (their logos). Keep the commit, the version and the final base image on the same release.
-FROM node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 AS source
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS source
 RUN apk add --no-cache git
 ADD https://github.com/marmotdata/marmot.git#75ec0003ab860b8ddb6497e8f59fc9de7c36a316 /src
 COPY patches/ /patches/
 RUN cd /src && git init -q && git apply --verbose /patches/*.patch
 COPY marmot-ui/tool-logos/ /src/web/marmot/src/lib/mm/tool-logos/
 
-FROM node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 AS frontend
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS frontend
 RUN corepack enable && corepack prepare pnpm@11 --activate
 COPY --from=source /src/web/marmot /app/web/marmot
 WORKDIR /app/web/marmot
