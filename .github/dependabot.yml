@@ -9,6 +9,12 @@ updates:
     groups:
       docker:
         patterns: ["*"]
+    # Upgrades done by hand: breaking releases, runtimes and versions that must move together.
+    ignore:
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "marmotdata/marmot"
+      - dependency-name: "marmotdata/plugins/*"
   - package-ecosystem: github-actions
     directories:
       - "/"
