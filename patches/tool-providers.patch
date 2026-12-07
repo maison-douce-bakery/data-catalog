@@ -1,0 +1,39 @@
+diff --git a/internal/core/lineage/openlineage_naming.go b/internal/core/lineage/openlineage_naming.go
+index f75a821..5ecc3bb 100644
+--- a/internal/core/lineage/openlineage_naming.go
++++ b/internal/core/lineage/openlineage_naming.go
+@@ -351,6 +351,9 @@ var integrationProviders = map[string]string{
+ 	"GLUE":      "Glue",
+ 	"SNOWFLAKE": "Snowflake",
+ 	"BIGQUERY":  ProviderBigQuery,
++	"DAGU":      "Dagu",
++	"DLT":       "dlt",
++	"LAMBDA":    "Lambda",
+ }
+ 
+ // producerProviders maps a fragment of the producer URL onto a provider, checked in order.
+diff --git a/web/marmot/src/lib/mm/index.ts b/web/marmot/src/lib/mm/index.ts
+index 8ce59e6..18aa8bc 100644
+--- a/web/marmot/src/lib/mm/index.ts
++++ b/web/marmot/src/lib/mm/index.ts
+@@ -1,5 +1,6 @@
+ // The design-system elements most screens use, defined once for the whole app. Heavy elements (sql-editor, code-editor, lineage-canvas, results-grid, charts) are imported by the pages that use them so they stay out of the first load.
+ import '@marmotdata/icons/define.js';
++import './tool-logos/index.ts';
+ import '@marmotdata/elements/app-shell.js';
+ import '@marmotdata/elements/sidebar-nav.js';
+ import '@marmotdata/elements/top-bar.js';
+diff --git a/web/marmot/vite.config.ts b/web/marmot/vite.config.ts
+index e10cf47..93ad5f4 100644
+--- a/web/marmot/vite.config.ts
++++ b/web/marmot/vite.config.ts
+@@ -61,6 +61,9 @@ export default defineConfig(({ command }) => ({
+ 			exclude: ['module']
+ 		})
+ 	],
++	// The app and @marmotdata/elements pin different (identical) releases of the icons package. One copy means one
++	// registry, so the logos registered in lib/mm/tool-logos reach the elements that draw them.
++	resolve: { dedupe: ['@marmotdata/icons'] },
+ 	server: {
+ 		port: 5173,
+ 		proxy: {
