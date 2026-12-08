@@ -41,7 +41,9 @@ def main(description: str | None = None) -> int:
         host = os.environ.get("MARMOT_URL", "").strip()
         if not host:
             raise RuntimeError("MARMOT_URL is not set.")
-        api_key = os.environ.get("MARMOT_API_KEY", "").strip() or login(host)
+        # The admin login wins: a MARMOT_API_KEY in the environment may be a narrow one, such as the lineage writer's.
+        ready_key = os.environ.get("MARMOT_API_KEY", "").strip()
+        api_key = login(host) if os.environ.get("MARMOT_ADMIN_PASSWORD") or not ready_key else ready_key
 
         api = MarmotAPI(host, api_key, dry_run=args.dry_run)
         try:
